@@ -19,17 +19,19 @@ def person_is_seller(name: str) -> bool:    # как пример (эта про
     return name[-1] == "m"
 
 from collections import deque
-def BFS(search_queue: deque) -> bool:
+def BFS(name: str) -> bool:
     search_queue = deque()      # создание новой очереди
-    search_queue += graph["you"]    # все соседи добавляются в очередь списка (вернет список всех соседей)
-    searched = []   # этот масив используеться для отслеживания уже проверенных людей 
+    search_queue += graph.get(name, [])    # все соседи добавляются в очередь списка (вернет список всех соседей)
+    searched = set()   # это множество используеться для отслеживания уже проверенных людей 
     while search_queue:     # пока очередь не пуста...
         person = search_queue.popleft()     # из очереди извлекается первый человеу
-        if not person in searched:      # человек проверяется только в том случае, если он не проверялся ранее
+        if person not in searched:      # человек проверяется только в том случае, если он не проверялся ранее
             if person_is_seller(person):     # проверяем, является ли человек продавцом манго
                 print(person, "is a mango seller!")     # да, это продавец манго
                 return True
             else:
                 search_queue += graph[person]   # нет, не является. все друзья этого человека добавляются в очередь поиска
-                searched.append(person)     # человек помечается как уже проверенный
+                searched.add(person)     # человек помечается как уже проверенный
     return False    # если выполнение дошло до этой строки, значит, в очереди нет продавца манго
+
+print(BFS("you"))

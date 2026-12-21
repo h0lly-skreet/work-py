@@ -5,9 +5,9 @@
 unsigned AesReference::ExpandKey(const uint8_t* key, size_t keyBytes, Words& w)
 {
     const unsigned nk = static_cast<unsigned>(keyBytes / 4);
-
-    const unsigned nr = nk + 4;
+    const unsigned nr = nk + 6;
     const unsigned total = 4 * (nr + 1);
+    
     for (unsigned j = 0; j < nk; ++j)
         for (unsigned i = 0; i < 4; ++i)
             w[j][i] = key[4 * j + i];

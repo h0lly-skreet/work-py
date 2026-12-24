@@ -13,7 +13,7 @@ public:
 	static uint32_t Te[4][256];
 	static uint32_t Td[4][256];
 
-	static Rcon[10];
+	static uint8_t Rcon[10];
 
 	static FORCE_INLINE uint32_t MakeColumn(uint8_t b0, uint8_t b1, uint8_t b2, uint8_t b3)
 	{
